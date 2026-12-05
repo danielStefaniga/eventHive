@@ -5,7 +5,7 @@ import { auth, db } from '../firebase.js';
 
 const AuthContext = createContext({ user: null, profile: null, loading: true });
 
-export function AuthProvider({ childrne }) {
+export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -14,7 +14,7 @@ export function AuthProvider({ childrne }) {
         let unsubscribeProfile = null;
 
         const unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
-            if (unsubscripeProfile) {
+            if (unsubscribeProfile) {
                 unsubscribeProfile();
                 unsubscribeProfile = null;
             }
@@ -32,7 +32,7 @@ export function AuthProvider({ childrne }) {
             unsubscribeProfile = onSnapshot(
                 doc(db, 'users', firebaseUser.uid),
                 (snap) => {
-                    setProfile(snap.exists() ? { uidL snap.id, ...snap.data() } : null);
+                    setProfile(snap.exists() ? { uid: snap.id, ...snap.data() } : null);
                     setLoading(false);
                 },
                 (error) => {

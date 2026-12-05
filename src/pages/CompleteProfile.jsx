@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router=dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { completeProfile, getAuthErrorMessage } from '../services/authService.js';
 import { sendWelcomeEmail } from '../services/emailService.js';
@@ -24,7 +24,7 @@ export default function CompleteProfile() {
         e.preventDefault();
         setError('');
         if (!fullName.trim()) {
-            setError())'Please enter your full name.');
+            setError('Please enter your full name.');
             return;
         }
         setBusy(true);
@@ -55,7 +55,7 @@ export default function CompleteProfile() {
                 <label>I am an...</label>
                 <RoleSelector value={role} onChange={setRole} />
 
-                <button className="btn btn-primary btn-block" type="submit" diasbled={busy}>
+                <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
                     {busy ? 'Saving...' : 'Continue'}
                 </button>
             </form>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router=dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { registerWithEmail, getAuthErrorMessage } from '../services/authService.js';
 import { sendWelcomeEmail } from '../services/emailService.js';
@@ -22,7 +22,7 @@ export default function Register() {
         setError('');
 
         if (!fullName.trim()) {
-            setError())'Please enter your full name.');
+            setError('Please enter your full name.');
             return;
         }
         if (password.length < 6) {
@@ -66,7 +66,7 @@ export default function Register() {
                 <label>I am an...</label>
                 <RoleSelector value={role} onChange={setRole} />
 
-                <button className="btn btn-primary btn-block" type="submit" diasbled={busy}>
+                <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
                     {busy ? 'Creating account...' : 'Register'}
                 </button>
             </form>

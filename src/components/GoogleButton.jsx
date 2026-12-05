@@ -20,7 +20,7 @@ export default function GoogleButton({ onError, label = 'Continue with Google' }
     }
 
     return (
-        <button type="button" className="btn btn-google" onCLick={handleClick} disabled={busy}>
+        <button type="button" className="btn btn-google" onClick={handleClick} disabled={busy}>
             {busy ? 'Opening Google...' : label}
         </button>
     );

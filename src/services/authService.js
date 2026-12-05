@@ -1,5 +1,5 @@
 import {
-    createUserWithEmaiLAndPassword,
+    createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     signInWithPopup,
     signOut,
@@ -15,7 +15,7 @@ function assertSelectableRole(role) {
     }
 }
 
-export async function registerWIthEmail({ email, password, fullName, role }) {
+export async function registerWithEmail({ email, password, fullName, role }) {
     asserSelectableRole(role);
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     return createUserProfile(cred.user.uid, { email, fullName: fullName.trim(), role});
@@ -31,7 +31,7 @@ export async function loginWithGoogle() {
     return { isNewUser: existing === null };
 }
 
-export async function competeProfile(uid, { fullName, role }) {
+export async function completeProfile(uid, { fullName, role }) {
     asserSelectableRole(role);
     const current = auth.currentUser;
     if (!current || current.uid !== uid) {

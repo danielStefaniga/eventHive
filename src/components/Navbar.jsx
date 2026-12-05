@@ -33,7 +33,7 @@ export default function Navbar() {
                                 <NavLink to="/organizer/events">Manage events</NavLink>
                             )}
                             {profile.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
-                            <NavLink to="/profile" className="nav-profile"<
+                            <NavLink to="/profile" className="nav-profile">
                                 <Avatar profile={profile} />
                                 <span>{profile.fullName}</span>
                             </NavLink>

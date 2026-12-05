@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router=dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { loginWithEmail, getAuthErrorMessage } from '../services/authService.js';
 import GoogleButton from '../components/GoogleButton.jsx';
@@ -42,7 +42,7 @@ export default function Login() {
                     <input id="password" type="password" required value={password}
                             onChange={(e) => setPassword(e.target.value)} />
                 </div>
-                <button className="btn btn=primary btn-block" type="submit" diasbled={busy}>
+                <button className="btn btn=primary btn-block" type="submit" disabled={busy}>
                     {busy ? 'Logging in...' : 'Log in'}
                 </button>
             </form>

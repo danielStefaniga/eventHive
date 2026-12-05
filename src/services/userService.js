@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc, updateDoc, serverTImestamp } from 'firebase/firesstore';
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase.js';
 
 export async function getUserProfile(uid) {
@@ -6,7 +6,7 @@ export async function getUserProfile(uid) {
     return snap.exists() ? { uid: snap.id, ...snap.data() } : null;
 }
 
-export async functiuon createUserProfile(uid, { email, fullName, role }) {
+export async function createUserProfile(uid, { email, fullName, role }) {
     const profile = {
         uid,
         email,
