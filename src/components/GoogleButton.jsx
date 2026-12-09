@@ -15,7 +15,7 @@ export default function GoogleButton({ onError, label = 'Continue with Google' }
         } catch (err) {
             onError(getAuthErrorMessage(err));
         } finally {
-            setBust(false);
+            setBusy(false);
         }
     }
 

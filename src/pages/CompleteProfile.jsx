@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { completeProfile, getAuthErrorMessage } from '../services/authService.js';
 import { sendWelcomeEmail } from '../services/emailService.js';
@@ -29,7 +29,7 @@ export default function CompleteProfile() {
         }
         setBusy(true);
         try {
-            const newProfile = await CompleteProfile(user.uid, { fullName, role });
+            const newProfile = await completeProfile(user.uid, { fullName, role });
             sendWelcomeEmail(newProfile);
             navigate('/');
         } catch (err) {

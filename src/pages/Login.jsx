@@ -18,7 +18,7 @@ export default function Login() {
         setError('');
         setBusy(true);
         try {
-            await loinWithEmail(email, password);
+            await loginWithEmail(email, password);
         } catch (err) {
             setError(getAuthErrorMessage(err));
         } finally {
@@ -42,7 +42,7 @@ export default function Login() {
                     <input id="password" type="password" required value={password}
                             onChange={(e) => setPassword(e.target.value)} />
                 </div>
-                <button className="btn btn=primary btn-block" type="submit" disabled={busy}>
+                <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
                     {busy ? 'Logging in...' : 'Log in'}
                 </button>
             </form>
@@ -51,7 +51,7 @@ export default function Login() {
             <GoogleButton onError={setError} />
 
             <p className="muted center">
-                No account yet? <Link to="/reguster">Register</Link>
+                No account yet? <Link to="/register">Register</Link>
             </p>
         </div>
     );

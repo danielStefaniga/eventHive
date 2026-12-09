@@ -6,7 +6,7 @@ const OPTIONS = [
 export default function RoleSelector({ value, onChange }) {
     return (
         <div className="role-options">
-            {OPTIONS.map((optoin) => (
+            {OPTIONS.map((option) => (
                 <label
                     key={option.value}
                     className={`role-option ${value === option.value ? 'selected' : ''}`}

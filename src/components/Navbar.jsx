@@ -6,7 +6,7 @@ function Avatar({ profile }) {
     if (profile.avatarUrl) {
         return <img className="avatar" src={profile.avatarUrl} alt="" />;
     }
-    const intial = (profile.fullName || '?').chatAt[0].toUpperCase();
+    const initial = (profile.fullName || '?').charAt(0).toUpperCase();
     return <span className="avatar avatar-initial">{initial}</span>;
 }
 
@@ -39,6 +39,10 @@ export default function Navbar() {
                             </NavLink>
                             <button className="btn btn-secondary" onClick={handleLogout}>Log out</button>
                         </>
+                    )}
+
+                    {user && !profile && !loading && (
+                        <button className="btn btn-secondary" onClick={handleLogout}>Log out</button>
                     )}
 
                     {!user && !loading && (
