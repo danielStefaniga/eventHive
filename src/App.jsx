@@ -16,6 +16,7 @@ import CreateEvent from './pages/CreateEvent.jsx';
 import EditEvent from './pages/EditEvent.jsx';
 
 import Admin from './pages/Admin.jsx';
+import TestPage from './pages/TestPage.jsx';
 
 export default function App() {
   return (
@@ -44,6 +45,9 @@ export default function App() {
 
           {/* Admin only */}
           <Route path="/admin" element={<ProtectedRoute requireRole="admin"><Admin /></ProtectedRoute>} />
+
+          {/* Temporary test page – remove before deployment */}
+          <Route path="/test" element={<ProtectedRoute><TestPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to ="/" replace />} />
         </Routes>
