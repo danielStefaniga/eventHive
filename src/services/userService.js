@@ -20,7 +20,7 @@ export async function createUserProfile(uid, { email, fullName, role }) {
     return profile;
 }
 
-const EDITABLE_FIELDS = ['fullName', 'bio', 'avatarUrl', 'favoriteCategiries'];
+const EDITABLE_FIELDS = ['fullName', 'bio', 'avatarUrl', 'favoriteCategories'];
 
 export async function updateUserProfile(uid, data) {
     const clean = {};
