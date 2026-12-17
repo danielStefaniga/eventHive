@@ -164,3 +164,31 @@
     border-top: 1px solid var(--border);
     margin: 24px 0;
 }
+
+.eh-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.eh-mine {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.eh-mine .eh-card {
+    flex: 1;
+}
+
+.eh-status {
+    align-self: flex-start;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.eh-status-going { background: #dcfce7; color: var(--success); }
+.eh-status-cancelled { background: #fee2e2; color: var(--danger); }
+.eh-status-past { background: #f1f5f9; color: var(--muted); }
