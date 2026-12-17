@@ -171,7 +171,7 @@ export default function Home() {
                         <EventCard
                             key={event.id}
                             event={event}
-                            forYou={!showPast && favorites.includes(event.category)}
+                            forYou={!showPast && event.status !== 'cancelled' && favorites.includes(event.category)}
                         />
                     ))}
                 </div>
