@@ -63,6 +63,7 @@ export async function createEvent(eventData, profile) {
         organizerName: profile.fullName,
         organizerEmail: profile.email,
         status: 'active',
+        moderationStatus: 'pending',
         attendeeCount: 0,
         createdAt: serverTimestamp(),
     });

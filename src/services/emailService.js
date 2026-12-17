@@ -107,3 +107,23 @@ export async function sendEventRemovedEmail(event) {
         return false;
     }
 }
+
+// Called by M4 Admin moderation when an event is rejected as inappropriate
+export async function sendEventRejectedEmail(event, reason = '') {
+    try {
+        await sendEmail({
+            toEmail: event.organizerEmail,
+            toName:  event.organizerName,
+            subject: `Your event "${event.title}" was not approved`,
+            message:
+                `Your event "${event.title}" was reviewed by an EventHive ` +
+                `administrator and could not be approved.\n` +
+                (reason ? `\nReason: ${reason}\n` : '') +
+                `\nPlease review our content guidelines and edit the event before resubmitting.`,
+        });
+        return true;
+    } catch (err) {
+        console.error('[emailService] sendEventRejectedEmail failed:', err);
+        return false;
+    }
+}
