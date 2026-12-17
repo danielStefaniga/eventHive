@@ -118,3 +118,49 @@
     font-size: 0.9rem;
     color: #4b5563;
 }
+
+.eh-back {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.eh-details-poster {
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #eef0f4;
+    margin-bottom: 16px;
+}
+
+.eh-details-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.eh-details-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.eh-details-info p {
+    margin: 4px 0;
+}
+
+.eh-details-desc {
+    margin: 16px 0;
+    white-space: pre-line;
+}
+
+.eh-details-actions {
+    margin: 16px 0;
+}
+
+.eh-sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
