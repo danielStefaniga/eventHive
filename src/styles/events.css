@@ -1,0 +1,93 @@
+
+.eh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.eh-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e2e5ea;
+    border-radius: 12px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.eh-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.eh-card-poster {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #eef0f4;
+}
+
+.eh-card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.eh-card-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #6c63ff, #3ec1d3);
+}
+
+.eh-card-badges {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.eh-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.eh-badge-foryou { background: #6c63ff; }
+.eh-badge-cancelled { background: #d64545; }
+.eh-badge-ended { background: #6b7280; }
+.eh-badge-full { background: #e08a00; }
+
+.eh-card-body {
+    padding: 0.75rem 1rem 1rem;
+}
+
+.eh-card-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c63ff;
+    font-weight: 600;
+}
+
+.eh-card-title {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.eh-card-meta {
+    margin: 0.15rem 0;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
