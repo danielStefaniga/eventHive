@@ -32,11 +32,10 @@ export default function EventDetails() {
     const [event, setEvent] = useState(null);
     const [loading, setLoading] = useState(true);
     const [myRsvps, setMyRsvps] = useState([]);
-    const [busy, setBusy] = useState(false); // blocks double clicks
-    const [message, setMessage] = useState(null); // { type: 'success' | 'error', text }
+    const [busy, setBusy] = useState(false); 
+    const [message, setMessage] = useState(null); 
     const [imageFailed, setImageFailed] = useState(false);
 
-    // Live event: the spots counter changes as soon as anyone joins or leaves
     useEffect(() => {
         setLoading(true);
         const unsubscribe = subscribeToEvent(id, (data) => {
@@ -46,7 +45,6 @@ export default function EventDetails() {
         return unsubscribe;
     }, [id]);
 
-    // Live list of my RSVPs, so the button always shows the real state
     useEffect(() => {
         if (!user) return;
         const unsubscribe = subscribeToUserRsvps(user.uid, setMyRsvps);
@@ -65,7 +63,6 @@ export default function EventDetails() {
         );
     }
 
-    // Events waiting for review (or rejected) are hidden from normal attendees
     const isStaff = profile?.role === 'admin' || event.organizerId === user?.uid;
     const moderation = event.moderationStatus;
     if (moderation && moderation !== 'approved' && !isStaff) {
@@ -95,7 +92,6 @@ export default function EventDetails() {
         setBusy(true);
         try {
             await rsvpToEvent(event, user, profile);
-            // Not awaited: the wrapper never throws and the user need not wait for it
             sendRsvpConfirmationEmail(event, profile);
             setMessage({ type: 'success', text: "You're going! A confirmation email is on its way." });
         } catch (err) {
@@ -119,7 +115,6 @@ export default function EventDetails() {
         }
     }
 
-    // One button, five states
     function renderAction() {
         if (isCancelled) {
             return <button className="btn btn-secondary" disabled>Event cancelled</button>;
